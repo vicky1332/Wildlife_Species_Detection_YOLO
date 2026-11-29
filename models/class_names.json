@@ -1,0 +1,93 @@
+{
+  "class_names": [
+    "Tiger",
+    "Leopard",
+    "Lion",
+    "Elephant",
+    "Rhinoceros",
+    "Deer",
+    "Bear",
+    "Monkey",
+    "Wild Boar",
+    "Crocodile",
+    "Snake"
+  ],
+  "class_id_to_name": {
+    "0": "Tiger",
+    "1": "Leopard",
+    "2": "Lion",
+    "3": "Elephant",
+    "4": "Rhinoceros",
+    "5": "Deer",
+    "6": "Bear",
+    "7": "Monkey",
+    "8": "Wild Boar",
+    "9": "Crocodile",
+    "10": "Snake"
+  },
+  "non_animal_classes": [],
+  "sources": {
+    "open_images_v7": {
+      "/m/07dm6": "Tiger",
+      "/m/0c29q": "Leopard",
+      "/m/096mb": "Lion",
+      "/m/0bwd_0j": "Elephant",
+      "/m/03d443": "Rhinoceros",
+      "/m/09kx5": "Deer",
+      "/m/01dws": "Bear",
+      "/m/01dxs": "Bear",
+      "/m/08pbxl": "Monkey",
+      "/m/09f_2": "Crocodile",
+      "/m/078jl": "Snake"
+    },
+    "lila_wcs": {
+      "panthera tigris": "Tiger",
+      "panthera pardus": "Leopard",
+      "panthera leo": "Lion",
+      "elephas maximus": "Elephant",
+      "loxodonta africana": "Elephant",
+      "diceros bicornis": "Rhinoceros",
+      "dicerorhinus sumatrensis": "Rhinoceros",
+      "ceratotherium simum": "Rhinoceros",
+      "rusa unicolor": "Deer",
+      "muntiacus muntjak": "Deer",
+      "muntiacus rooseveltorum": "Deer",
+      "muntiacus vuquangensis": "Deer",
+      "muntiacus sp": "Deer",
+      "macaca nemestrina": "Monkey",
+      "macaca arctoides": "Monkey",
+      "macaca fascicularis": "Monkey",
+      "macaca assamensis": "Monkey",
+      "macaca mulatta": "Monkey",
+      "presbytis thomasi": "Monkey",
+      "presbytis sp": "Monkey",
+      "helarctos malayanus": "Bear",
+      "ursus thibetanus": "Bear",
+      "sus scrofa": "Wild Boar",
+      "sus barbatus": "Wild Boar",
+      "sus sp": "Wild Boar"
+    },
+    "lila_swg": {
+      "eurasian_wild_pig": "Wild Boar",
+      "sambar": "Deer",
+      "large_antlered_muntjac": "Deer",
+      "roosevelts_muntjac_group": "Deer",
+      "red_muntjac": "Deer",
+      "unidentified_muntjac": "Deer",
+      "stump_tailed_macaque": "Monkey",
+      "pig_tailed_macaque": "Monkey",
+      "assam_or_rhesus_macaque": "Monkey",
+      "macaque_not_stump_tailed": "Monkey",
+      "unidentified_macaque": "Monkey",
+      "phayres_langur": "Monkey",
+      "hatinh_langur": "Monkey",
+      "asiatic_black_bear": "Bear",
+      "sun_bear": "Bear",
+      "unidentified_bear": "Bear"
+    },
+    "lila_nk": {
+      "leopard": "Leopard",
+      "african_savanna_elephant": "Elephant"
+    }
+  }
+}

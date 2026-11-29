@@ -1,0 +1,8 @@
+{
+  "conf_threshold": 0.5,
+  "conf_threshold_source": "max F1 on validation split",
+  "min_conf_threshold": 0.05,
+  "iou_threshold": 0.6,
+  "max_detections": 100,
+  "nms": "kyolo class-aware greedy NMS"
+}

@@ -1,0 +1,15 @@
+{
+  "image_size": 640,
+  "letterbox": true,
+  "pad_color": [
+    114,
+    114,
+    114
+  ],
+  "interpolation": "cv2.INTER_AREA when shrinking, cv2.INTER_LINEAR when enlarging",
+  "color_order": "RGB",
+  "scale": "divide by 255 -> [0, 1]",
+  "channels": "last",
+  "box_format_model": "xyxy pixels in the letterboxed frame",
+  "inverse_transform": "x = (x_lb - pad_x) / ratio, y = (y_lb - pad_y) / ratio"
+}

@@ -1,0 +1,14 @@
+# Local inference + Streamlit app (training runs in Google Colab, see notebooks/).
+# TensorFlow: Windows uses the CPU build; Linux/macOS the standard package.
+tensorflow-cpu>=2.16,<2.22 ; platform_system == "Windows"
+tensorflow>=2.16,<2.22 ; platform_system != "Windows"
+keras>=3.13,<4
+kyolo==0.1.5
+numpy>=1.26
+pandas>=2.0
+opencv-python-headless>=4.8
+pillow>=10.0
+matplotlib>=3.7
+plotly>=5.20
+streamlit>=1.46
+imageio-ffmpeg>=0.5     # bundled ffmpeg: browser-playable H.264 output for video detection

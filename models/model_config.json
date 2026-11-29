@@ -1,0 +1,56 @@
+{
+  "architecture": "YOLO11",
+  "variant": "n",
+  "kyolo_factory": "yolo11n",
+  "nc": 11,
+  "input_shape": [
+    640,
+    640,
+    3
+  ],
+  "data_format": "channels_last",
+  "reg_max": 16,
+  "strides": [
+    8,
+    16,
+    32
+  ],
+  "deploy": true,
+  "weights_file": "best.weights.h5",
+  "weights_format": "keras .weights.h5 of the raw kyolo model (not the YOLODetector wrapper)",
+  "pretrained_from": "official Ultralytics yolo11n.pt (COCO), converted with kyolo name-based converter",
+  "weights_license": "AGPL-3.0 (derived from Ultralytics YOLO11 weights)",
+  "quick_run": false,
+  "versions": {
+    "python": "3.13.16",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "kyolo": "0.1.5",
+    "numpy": "2.4.6",
+    "opencv": "4.14.0"
+  },
+  "training": {
+    "epochs_run": 30,
+    "best_epoch": 27,
+    "best_val_loss": 3.107064962387085,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "warmup_epochs": 3,
+    "weight_decay": 0.0005,
+    "clipnorm": 10.0,
+    "jit_compile": true,
+    "precision": "mixed",
+    "speed_check": {
+      "precision": "mixed",
+      "jit_compile": true,
+      "compile_and_warmup_s": 219.1,
+      "img_per_sec": 46.7,
+      "loss_after_check": 93.118
+    },
+    "train_minutes": 59.3,
+    "max_boxes": 34,
+    "augmentation": "hflip (CPU); brightness +-0.10, contrast 0.85-1.15, saturation 0.7-1.3 (GPU)",
+    "loss": "kyolo YOLODetectionLoss (TAL, CIoU x7.5, BCE x0.5, DFL x1.5)"
+  }
+}

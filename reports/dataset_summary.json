@@ -1,0 +1,114 @@
+{
+  "sources": [
+    "Open Images V7",
+    "WCS Camera Traps, Wildlife Conservation Society, via LILA BC (CDLA-Permissive-1.0)",
+    "SWG (2021): Northern and Central Annamites Camera Traps 2.0, IUCN SSC Asian Wild Cattle SG Saola Working Group, via LILA BC (CDLA-Permissive-1.0)",
+    "Nkhotakota Camera Traps (Appel et al. 2025, Ecological Applications 35(6):e70096), via LILA BC (CDLA-Permissive-1.0)"
+  ],
+  "images_by_source": {
+    "open_images": 9500,
+    "swg": 2345,
+    "wcs": 1575,
+    "nk": 310
+  },
+  "selection_caps": {
+    "open_images_per_class": 1200,
+    "camera_traps": {
+      "Tiger": null,
+      "Leopard": null,
+      "Lion": null,
+      "Rhinoceros": null,
+      "Bear": null,
+      "Elephant": 500,
+      "Deer": 500,
+      "Monkey": 500,
+      "Wild Boar": 1500
+    }
+  },
+  "cleaning_report": {
+    "box_non_finite": 0,
+    "box_clipped_to_image": 60,
+    "box_too_small_dropped": 0,
+    "oi_image_group_box_dropped": 185,
+    "oi_image_depiction_dropped": 2130,
+    "oi_image_rotated_dropped": 49,
+    "oi_images_kept": 12006,
+    "ct_image_not_public_or_corrupt": 5575,
+    "ct_image_has_out_of_scope_animal": 7,
+    "ct_extra_sequence_frames_skipped": 2404,
+    "wcs_images_kept": 10723,
+    "swg_images_kept": 40605,
+    "nk_images_kept": 3103,
+    "download_failed": 0,
+    "image_unreadable_or_no_boxes": 0,
+    "image_more_than_60_boxes_dropped": 0,
+    "valid_images": 13730,
+    "valid_boxes": 19005
+  },
+  "prepared_images": 13730,
+  "failed_images": 0,
+  "near_duplicate_groups": 10710,
+  "near_dup_hamming": 8,
+  "split_images": {
+    "train": 9769,
+    "val": 1921,
+    "test": 2040
+  },
+  "class_distribution": {
+    "Tiger": {
+      "boxes": 1296,
+      "images": 1111,
+      "camera_trap_images": 176
+    },
+    "Leopard": {
+      "boxes": 1288,
+      "images": 1144,
+      "camera_trap_images": 338
+    },
+    "Lion": {
+      "boxes": 1461,
+      "images": 1068,
+      "camera_trap_images": 119
+    },
+    "Elephant": {
+      "boxes": 3155,
+      "images": 1700,
+      "camera_trap_images": 500
+    },
+    "Rhinoceros": {
+      "boxes": 903,
+      "images": 658,
+      "camera_trap_images": 133
+    },
+    "Deer": {
+      "boxes": 2691,
+      "images": 1702,
+      "camera_trap_images": 500
+    },
+    "Bear": {
+      "boxes": 1448,
+      "images": 1246,
+      "camera_trap_images": 464
+    },
+    "Monkey": {
+      "boxes": 2324,
+      "images": 1700,
+      "camera_trap_images": 500
+    },
+    "Wild Boar": {
+      "boxes": 2135,
+      "images": 1500,
+      "camera_trap_images": 1500
+    },
+    "Crocodile": {
+      "boxes": 1027,
+      "images": 735,
+      "camera_trap_images": 0
+    },
+    "Snake": {
+      "boxes": 1277,
+      "images": 1200,
+      "camera_trap_images": 0
+    }
+  }
+}

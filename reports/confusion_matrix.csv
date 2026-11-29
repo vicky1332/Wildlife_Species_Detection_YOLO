@@ -1,0 +1,13 @@
+,Tiger,Leopard,Lion,Elephant,Rhinoceros,Deer,Bear,Monkey,Wild Boar,Crocodile,Snake,background
+Tiger,124,1,0,0,0,0,0,2,0,1,1,19
+Leopard,1,155,2,18,0,0,0,0,0,0,2,56
+Lion,0,0,184,1,1,3,1,3,0,0,1,42
+Elephant,1,0,1,329,7,1,0,2,2,0,1,98
+Rhinoceros,0,0,0,9,100,0,0,0,0,0,0,10
+Deer,0,0,1,0,0,272,1,3,12,0,0,77
+Bear,0,0,1,1,3,1,175,11,0,0,1,33
+Monkey,0,0,1,1,0,2,5,181,10,0,0,62
+Wild Boar,1,0,0,0,1,9,1,9,205,0,0,83
+Crocodile,0,1,0,0,0,0,0,0,0,91,2,50
+Snake,0,0,0,0,0,0,0,0,0,3,148,56
+background,10,8,18,44,9,28,15,41,30,12,27,0
