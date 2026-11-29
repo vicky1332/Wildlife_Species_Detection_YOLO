@@ -333,6 +333,16 @@ def render_footer() -> None:
     )
 
 
+def render_rgb_image(image_rgb, alt: str = "Image") -> None:
+    """Render an RGB numpy array inline as base64 JPEG (avoids /media/ 404s on Streamlit Cloud)."""
+    b64 = base64.b64encode(encode_image(image_rgb, ".jpg")).decode("ascii")
+    st.markdown(
+        f'<img src="data:image/jpeg;base64,{b64}" alt="{esc(alt)}" '
+        f'style="width:100%; height:auto; border-radius:10px; display:block;" />',
+        unsafe_allow_html=True,
+    )
+
+
 def _video_mime(filename: str) -> str:
     ext = Path(filename).suffix.lower()
     return {
@@ -801,11 +811,11 @@ def page_image_processing(conf: float) -> None:
     with left:
         with st.container(border=True):
             st.markdown("**Original Image**")
-            st.image(image, width="stretch")
+            render_rgb_image(image, alt=f"Original: {uploaded.name}")
     with right:
         with st.container(border=True):
             st.markdown("**Detected Image**")
-            st.image(annotated, width="stretch")
+            render_rgb_image(annotated, alt=f"Detected: {uploaded.name}")
 
     st.markdown('<div class="section-title">Detection Summary</div>', unsafe_allow_html=True)
     if dets:
@@ -1098,7 +1108,7 @@ def page_batch_processing(conf: float) -> None:
     for i, (name, data, dets) in enumerate(shown):
         with cols[i % 3]:
             with st.container(border=True):
-                st.image(detector.draw(decode_image(data), dets), width="stretch")
+                render_rgb_image(detector.draw(decode_image(data), dets), alt=name)
                 found = Counter(d.species for d in dets)
                 summary_lbl = ", ".join(
                     f"{EMOJI.get(s, '🐾')} {s}{f' ×{n}' if n > 1 else ''}"
