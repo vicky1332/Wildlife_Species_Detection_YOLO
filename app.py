@@ -86,8 +86,8 @@ st.markdown(
         var(--bg);
 }
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
     max-width: 1240px;
 }
 [data-testid="stSidebar"] {
@@ -129,10 +129,10 @@ st.markdown(
     line-height: 1.5;
 }
 .section-title {
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 700;
     color: var(--ink);
-    margin: 1.2rem 0 0.65rem 0;
+    margin: 0.85rem 0 0.5rem 0;
 }
 .snap-card {
     background: var(--surface);
@@ -353,11 +353,19 @@ def _video_mime(filename: str) -> str:
     }.get(ext, "video/mp4")
 
 
-def render_synced_videos(orig_bytes: bytes, orig_name: str, det_bytes: bytes) -> None:
+def render_synced_videos(
+    orig_bytes: bytes,
+    orig_name: str,
+    det_bytes: bytes,
+    aspect_ratio: float = 9 / 16,
+) -> None:
     """Render Original (left) and Detected (right) videos playing simultaneously in sync."""
     orig_b64 = base64.b64encode(orig_bytes).decode("ascii")
     det_b64 = base64.b64encode(det_bytes).decode("ascii")
     orig_mime = _video_mime(orig_name)
+    # Estimate tight initial height (~540px per pane on desktop) before JS exact-fit runs
+    est_video_h = min(380, max(200, int(round(540 * aspect_ratio))))
+    initial_height = est_video_h + 112
 
     html_code = f"""
 <!DOCTYPE html>
@@ -545,11 +553,24 @@ def render_synced_videos(orig_bytes: bytes, orig_name: str, det_bytes: bytes) ->
         vR.currentTime = target;
       }}
     }});
+
+    function fitFrame() {{
+      try {{
+        const shell = document.querySelector(".sync-shell");
+        if (shell && window.frameElement) {{
+          window.frameElement.style.height = (shell.offsetHeight + 4) + "px";
+        }}
+      }} catch (e) {{}}
+    }}
+    vL.addEventListener("loadedmetadata", fitFrame);
+    vR.addEventListener("loadedmetadata", fitFrame);
+    window.addEventListener("resize", fitFrame);
+    setTimeout(fitFrame, 80);
   </script>
 </body>
 </html>
 """
-    components.html(html_code, height=500, scrolling=False)
+    components.html(html_code, height=initial_height, scrolling=False)
 
 
 # --------------------------------------------------------------------------- #
@@ -957,7 +978,8 @@ def page_video_processing(conf: float) -> None:
     # Synchronized Side-by-Side Video Comparison
     st.markdown('<div class="section-title">Synchronized Video Comparison</div>', unsafe_allow_html=True)
     if result["output_playable"] and len(data) + len(result["video_bytes"]) <= 45 * 1024 * 1024:
-        render_synced_videos(data, uploaded.name, result["video_bytes"])
+        ar = (info["height"] / info["width"]) if info.get("width") and info.get("height") else (9 / 16)
+        render_synced_videos(data, uploaded.name, result["video_bytes"], aspect_ratio=ar)
     else:
         left, right = st.columns(2, gap="medium")
         with left:
