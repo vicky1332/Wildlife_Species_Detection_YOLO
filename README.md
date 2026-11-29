@@ -156,6 +156,14 @@ streamlit run app.py
 
 Open **http://localhost:8501** in your browser. To point to model artifacts in another directory, set the `WILDLIFE_MODELS_DIR` environment variable.
 
+### Deploying on Streamlit Community Cloud
+
+1. On [share.streamlit.io](https://share.streamlit.io), click **Create app** and pick this repository, branch `main`, main file `app.py`.
+2. Open **Advanced settings** and set **Python version** to **3.12** or **3.13**. Do **not** use 3.14: TensorFlow 2.21 has no Python 3.14 build, so the install fails at "Error installing requirements".
+3. Click **Deploy**. The first build installs TensorFlow, which takes a few minutes.
+
+The Python version cannot be changed on an existing app. If an app was already deployed with the wrong version, delete it (**⋮ → Settings → Delete**) and deploy it again with the right one.
+
 ---
 
 ## Training in Google Colab
