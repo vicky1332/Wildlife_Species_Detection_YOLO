@@ -1,7 +1,7 @@
 # Local inference + Streamlit app (training runs in Google Colab, see notebooks/).
-# TensorFlow: Windows uses the CPU build; Linux/macOS the standard package.
-tensorflow-cpu>=2.16,<2.22 ; platform_system == "Windows"
-tensorflow>=2.16,<2.22 ; platform_system != "Windows"
+# Use CPU-only TensorFlow on Linux/Windows (avoids >2 GB CUDA packages on Streamlit Cloud).
+tensorflow-cpu>=2.16,<2.22 ; platform_system != "Darwin"
+tensorflow>=2.16,<2.22 ; platform_system == "Darwin"
 keras>=3.13,<4
 kyolo==0.1.5
 numpy>=1.26
